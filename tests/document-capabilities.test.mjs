@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +11,11 @@ import { buildCapability, capabilitiesDir } from '../scripts/build.mjs';
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const artifacts = path.join(repo, 'artifacts', 'documents');
 const text = new TextDecoder();
+const listedCapabilities = JSON.parse(fs.readFileSync(path.join(repo, 'catalog.json'), 'utf8'));
+const pendingCatalog = path.join(repo, 'catalog.pending.json');
+if (fs.existsSync(pendingCatalog)) {
+  listedCapabilities.push(...JSON.parse(fs.readFileSync(pendingCatalog, 'utf8')));
+}
 const service = createCapabilityPackages({
   persistence: { loadCapabilityPackages: async () => [] },
   manager: {},
@@ -28,7 +34,8 @@ async function inspectPackage(bytes, id) {
 
 async function build(id) {
   const { bytes } = await buildCapability(path.join(capabilitiesDir, id));
-  return inspectPackage(bytes, id);
+  const pkg = await inspectPackage(bytes, id);
+  return { ...pkg, sha256: createHash('sha256').update(bytes).digest('hex') };
 }
 
 function writeWheels(py, pkg, dir) {
@@ -87,6 +94,18 @@ const py = await startPython(authoring);
 
 for (const id of ['word-docx', 'excel-openpyxl', 'pdf-tools']) {
   const pkg = await build(id);
+  const { version, displayName, description } = pkg.capability;
+  const matches = listedCapabilities.filter(entry => entry.id === id && entry.version === version);
+  assert.equal(matches.length, 1, id + '@' + version + ' must have exactly one catalog entry');
+  const [entry] = matches;
+  assert.equal(entry.name, displayName);
+  assert.equal(entry.summary, description);
+  assert.equal(entry.sha256, pkg.sha256);
+  const download = new URL(entry.downloadUrl);
+  assert.equal(download.protocol, 'https:');
+  assert.ok(download.pathname.endsWith('/' + id + '-' + version + '.locus'));
+  assert.ok(Array.isArray(entry.tags) && entry.tags.length > 0);
+  console.log('PASS catalog entry matches the built package ' + id + '@' + version);
   const wheelPaths = writeWheels(py, pkg, '/tmp/' + id);
   const site = '/opt/' + id;
   py.runPython('sdk.test_site(' + JSON.stringify(wheelPaths) + ', site=' + JSON.stringify(site) + ')');

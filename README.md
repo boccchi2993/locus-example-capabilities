@@ -16,6 +16,16 @@ Locus 的官方示例能力包（.locus）仓库（见 locus-product DECISIONS D
 Release 上的一个可下载包及该附件的 SHA-256。发布新版本时，用实际上传的附件地址和
 SHA-256 更新相应条目。
 
+[待发布目录](catalog.pending.json) 预填 Word、Excel 和 PDF 的版本、拟用 Release
+附件地址与构建 SHA-256。测试会把这些字段与实际构建包比较。发布获批后，将 CI
+归档中同名的包上传至对应的 `<id>@<version>` Release，匿名下载并验证 SHA-256，
+再将已验证的条目移入 `catalog.json`。
+
+应用可从 GitHub Raw 跨源读取目录。GitHub Release 下载有重定向，浏览器直接
+跨源读取附件会触发 CORS 限制。Locus 可通过现有同源 `/fetch?url=` 路由取回
+目录所指的附件，再比较 SHA-256，整个下载无需模型或 GitHub 凭据。其他网页若需
+直接跨源读取包文件，下载服务需要允许相应的 Origin。
+
 ## 构建与检查
 
 需要 Node 24；`npm run check` 与 `npm run verify-vendor` 还需要
