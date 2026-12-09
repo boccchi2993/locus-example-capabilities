@@ -12,10 +12,6 @@ const repo = fileURLToPath(new URL('../', import.meta.url));
 const artifacts = path.join(repo, 'artifacts', 'documents');
 const text = new TextDecoder();
 const listedCapabilities = JSON.parse(fs.readFileSync(path.join(repo, 'catalog.json'), 'utf8'));
-const pendingCatalog = path.join(repo, 'catalog.pending.json');
-if (fs.existsSync(pendingCatalog)) {
-  listedCapabilities.push(...JSON.parse(fs.readFileSync(pendingCatalog, 'utf8')));
-}
 const service = createCapabilityPackages({
   persistence: { loadCapabilityPackages: async () => [] },
   manager: {},

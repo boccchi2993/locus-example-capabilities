@@ -37,5 +37,44 @@
       "web",
       "deepseek"
     ]
+  },
+  {
+    "id": "excel-openpyxl",
+    "version": "1.0.0",
+    "name": "Excel Workbooks",
+    "summary": "Create filterable .xlsx workbooks with typed cells, totals and a frozen header.",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/excel-openpyxl%401.0.0/excel-openpyxl-1.0.0.locus",
+    "sha256": "0573c38282fe9bb25948e188b4d47b032f58e94442c39de6292fb9ec5704bd52",
+    "tags": [
+      "excel",
+      "spreadsheet",
+      "python"
+    ]
+  },
+  {
+    "id": "pdf-tools",
+    "version": "1.0.0",
+    "name": "PDF Text Extraction",
+    "summary": "Extract text from uploaded PDFs into a UTF-8 file with page markers.",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/pdf-tools%401.0.0/pdf-tools-1.0.0.locus",
+    "sha256": "4dd5d8907e3fa0a9cc7c1c641d3d49bb32d0d7d4fd30711674e6d28c6f01f60a",
+    "tags": [
+      "pdf",
+      "text-extraction",
+      "python"
+    ]
+  },
+  {
+    "id": "word-docx",
+    "version": "1.0.0",
+    "name": "Word Documents",
+    "summary": "Create formatted .docx reports with headings, paragraphs, bullet lists and tables.",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/word-docx%401.0.0/word-docx-1.0.0.locus",
+    "sha256": "e596e92555b1fbf9f578c21b40e00282102b29719face7cbaa080c0e68b952cd",
+    "tags": [
+      "word",
+      "document",
+      "python"
+    ]
   }
 ]

@@ -13,13 +13,9 @@ Locus 的官方示例能力包（.locus）仓库（见 locus-product DECISIONS D
 - **pdf-tools** — 使用 pypdf 提取 PDF 文本并标注页码。
 
 [官方能力目录](catalog.json) 是供客户端读取的 JSON 数组。每项记录公开 GitHub
-Release 上的一个可下载包及该附件的 SHA-256。发布新版本时，用实际上传的附件地址和
-SHA-256 更新相应条目。
-
-[待发布目录](catalog.pending.json) 预填 Word、Excel 和 PDF 的版本、拟用 Release
-附件地址与构建 SHA-256。测试会把这些字段与实际构建包比较。发布获批后，将 CI
-归档中同名的包上传至对应的 `<id>@<version>` Release，匿名下载并验证 SHA-256，
-再将已验证的条目移入 `catalog.json`。
+Release 上的一个可下载包及该附件的 SHA-256。发布新版本时，将 CI 归档中同名的
+包上传至对应的 `<id>@<version>` Release。确认附件可匿名下载、可经 Locus
+读取且 SHA-256 与 CI 构建匹配后，再更新目录。
 
 应用可从 GitHub Raw 跨源读取目录。GitHub Release 下载有重定向，浏览器直接
 跨源读取附件会触发 CORS 限制。Locus 可通过现有同源 `/fetch?url=` 路由取回
