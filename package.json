@@ -14,6 +14,6 @@
     "node": ">=24"
   },
   "dependencies": {
-    "locus-browser-agent-runtime": "github:boccchi2993/locus-product#6b2f50eddfc707e17f77d1579e419f23a740c181"
+    "locus-browser-agent-runtime": "github:boccchi2993/locus-product#c20279b46443edfc5e26b119df33207e4093694e"
   }
 }
