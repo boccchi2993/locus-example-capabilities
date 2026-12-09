@@ -344,6 +344,11 @@ async function pypiSha256For(dist, version, filename) {
 // CPython 3（>=3.12 语义需要）时报错退出，不跳过。
 function rebuildLocalWheel(repoRoot, entry) {
   const pythonBin = process.env.PYTHON || 'python';
+  const pythonEnv = {
+    ...process.env,
+    PYTHONUTF8: '1',
+    PYTHONIOENCODING: 'utf-8',
+  };
   // entry.path 是 SDK 源码目录（顶层包本身）；build-wheel 的 src_dir 约定
   // 是“包含顶层包的目录”，因此取其父目录（packages/locus_capability_sdk
   // -> packages/）。
@@ -351,6 +356,7 @@ function rebuildLocalWheel(repoRoot, entry) {
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'locus-local-wheel-'));
   const probe = spawnSync(pythonBin, ['-c', 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)'], {
     encoding: 'utf8',
+    env: pythonEnv,
   });
   if (probe.error || probe.status !== 0) {
     fs.rmSync(outDir, { recursive: true, force: true });
@@ -365,7 +371,7 @@ function rebuildLocalWheel(repoRoot, entry) {
     '--summary', summary,
   ], {
     encoding: 'utf8',
-    env: { ...process.env, PYTHONPATH: path.join(repoRoot, 'packages') },
+    env: { ...pythonEnv, PYTHONPATH: path.join(repoRoot, 'packages') },
   });
   if (r.error || r.status !== 0) {
     fs.rmSync(outDir, { recursive: true, force: true });

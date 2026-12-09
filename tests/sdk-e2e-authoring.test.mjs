@@ -23,7 +23,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawnPython } from './python-spawn.mjs';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -60,7 +60,7 @@ const sdkEnv = { ...process.env, PYTHONPATH: pipTarget };
 
 // SDK CLI 调用（JSON 输出；CLI 输出按 sort_keys 排序，断言逐字段做）。
 function sdk(args) {
-  const r = spawnSync(pythonBin, ['-m', 'locus_capability_sdk', ...args], {
+  const r = spawnPython(pythonBin, ['-m', 'locus_capability_sdk', ...args], {
     encoding: 'utf8',
     env: sdkEnv,
   });
@@ -73,10 +73,10 @@ function sdk(args) {
 
 // ---------- 安装 SDK wheel（--no-deps --target，与 CA2/XC4 同款） ----------
 {
-  const pip = spawnSync(pythonBin, ['-m', 'pip', 'install', '--quiet', '--no-deps',
+  const pip = spawnPython(pythonBin, ['-m', 'pip', 'install', '--quiet', '--no-deps',
     '--target', pipTarget, SDK_WHEEL], { encoding: 'utf8' });
   check('E2E0 pip install SDK wheel 成功', pip.status === 0, (pip.stderr || '').slice(0, 300));
-  const probe = spawnSync(pythonBin, ['-c',
+  const probe = spawnPython(pythonBin, ['-c',
     'from locus_capability_sdk import _version; print(_version.__version__)'], {
     encoding: 'utf8', env: sdkEnv,
   });

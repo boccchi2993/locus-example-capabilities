@@ -1,5 +1,5 @@
 // capability-authoring 能力测试（CA1–CA6，C4-CAP + D14）：
-//   CA1  构建 dist/capability-authoring-1.1.1.locus：两次构建字节相同、
+//   CA1  构建 dist/capability-authoring-1.1.2.locus：两次构建字节相同、
 //        product inspect 通过（ok / kind 'new' / mismatched 空、恰好 1 个
 //        plugin "py-locus-capability-sdk" + 1 个 skill "capability-authoring"）、
 //        skill 规范检查通过。
@@ -53,6 +53,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
+import { spawnPython } from './python-spawn.mjs';
 import { fileURLToPath } from 'node:url';
 
 import { createCapabilityPackages } from 'locus-browser-agent-runtime/src/capability-packages.js';
@@ -64,7 +65,7 @@ import { loadVendorEntries, vendorPluginManifest } from '../scripts/vendor.mjs';
 const CAPABILITY_ID = 'capability-authoring';
 const capabilityDir = path.join(capabilitiesDir, CAPABILITY_ID);
 const skillMdPath = path.join(capabilityDir, 'skills', CAPABILITY_ID, 'SKILL.md');
-const distPath = path.join(distDir, CAPABILITY_ID + '-1.1.1.locus');
+const distPath = path.join(distDir, CAPABILITY_ID + '-1.1.2.locus');
 const repoRoot = path.dirname(capabilitiesDir);
 const fixturesDir = path.join(repoRoot, 'tests', 'fixtures');
 const pythonBin = process.env.PYTHON || 'python';
@@ -142,14 +143,14 @@ function exampleSection(text, startMarker, endMarker) {
 // ---------- CA1：构建 + inspect + skill 规范 ----------
 const first = await buildCapability(capabilityDir);
 const second = await buildCapability(capabilityDir);
-check('CA1: build id/version are capability-authoring@1.1.1',
-  first.id === CAPABILITY_ID && first.version === '1.1.1',
+check('CA1: build id/version are capability-authoring@1.1.2',
+  first.id === CAPABILITY_ID && first.version === '1.1.2',
   first.id + '@' + first.version);
 check('CA1: two in-process builds are byte-identical', bytesEqual(first.bytes, second.bytes));
 const b1 = spawnSync(process.execPath, [path.join(repoRoot, 'scripts', 'build.mjs'), CAPABILITY_ID],
   { cwd: repoRoot, encoding: 'utf8' });
 check('CA1: build script exits 0', b1.status === 0, (b1.stderr || '').slice(0, 400));
-check('CA1: dist/capability-authoring-1.1.1.locus exists', fs.existsSync(distPath));
+check('CA1: dist/capability-authoring-1.1.2.locus exists', fs.existsSync(distPath));
 const dist1 = fs.readFileSync(distPath);
 check('CA1: script artifact matches in-process build', bytesEqual(dist1, first.bytes));
 const b2 = spawnSync(process.execPath, [path.join(repoRoot, 'scripts', 'build.mjs'), CAPABILITY_ID],
@@ -201,7 +202,7 @@ function pyEnv(target) {
   return { ...process.env, PYTHONPATH: target };
 }
 function runPython(args, env, cwd) {
-  return spawnSync(pythonBin, args, { encoding: 'utf8', env, cwd });
+  return spawnPython(pythonBin, args, { encoding: 'utf8', env, cwd });
 }
 
 // 从 SKILL.md 提取示例文件内容并创建 CA2 项目。
@@ -236,7 +237,7 @@ function buildCa2Project() {
   const project = path.join(tmp, 'reference-text-analysis');
   const out = path.join(tmp, 'out');
   fs.mkdirSync(target);
-  const pip = spawnSync(pythonBin, ['-m', 'pip', 'install', '--quiet', '--no-deps',
+  const pip = spawnPython(pythonBin, ['-m', 'pip', 'install', '--quiet', '--no-deps',
     '--target', target, sdkWheelPath], { encoding: 'utf8' });
   if (pip.status !== 0) throw new Error('pip install SDK wheel 失败: ' + (pip.stderr || ''));
   writeExampleProject(project);
@@ -332,7 +333,7 @@ function buildCa2Project() {
 
     // 产出的 plugin wheel 安装到临时目录后 word_count/top_terms 正确
     const wenv = path.join(path.dirname(project), 'wenv');
-    const pipW = spawnSync(pythonBin, ['-m', 'pip', 'install', '--quiet', '--no-deps',
+    const pipW = spawnPython(pythonBin, ['-m', 'pip', 'install', '--quiet', '--no-deps',
       '--target', wenv, path.join(project, 'plugins', 'reference-text-tools', 'artifacts', PLUGIN_WHEEL)],
       { encoding: 'utf8' });
     check('CA2: plugin wheel pip 安装成功', pipW.status === 0, (pipW.stderr || '').slice(0, 300));
@@ -508,7 +509,7 @@ print(json.dumps(out))
   const site = path.join(tmp, 'site');
   try {
     fs.mkdirSync(target);
-    const pip = spawnSync(pythonBin, ['-m', 'pip', 'install', '--quiet', '--no-deps',
+    const pip = spawnPython(pythonBin, ['-m', 'pip', 'install', '--quiet', '--no-deps',
       '--target', target, sdkWheelPath], { encoding: 'utf8' });
     if (pip.status !== 0) throw new Error('pip install SDK wheel 失败: ' + (pip.stderr || ''));
 
@@ -525,7 +526,7 @@ print(json.dumps(out))
     }
 
     const sdkIn = (args) => {
-      const r = spawnSync(pythonBin, ['-m', 'locus_capability_sdk', ...args],
+      const r = spawnPython(pythonBin, ['-m', 'locus_capability_sdk', ...args],
         { encoding: 'utf8', env: pyEnv(target), cwd: project });
       let doc = null;
       try { doc = JSON.parse((r.stdout || '').trim()); } catch (e) { void e; }
@@ -607,7 +608,7 @@ print(json.dumps(out))
     // CPython 自带 lxml 时才执行（test_site 只装两个纯 Python wheel，
     // lxml 走 CPython 自己的 site-packages）；否则跳过并打印说明。
     {
-      const r = spawnSync(pythonBin, ['-c', `
+      const r = spawnPython(pythonBin, ['-c', `
 import json, sys
 from locus_capability_sdk import test_site
 try:

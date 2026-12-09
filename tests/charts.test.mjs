@@ -26,6 +26,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { spawnPython } from './python-spawn.mjs';
 import { fileURLToPath } from 'node:url';
 
 import { createCapabilityPackages } from 'locus-browser-agent-runtime/src/capability-packages.js';
@@ -113,7 +114,7 @@ function findPython() {
   const candidates = process.env.PYTHON ? [process.env.PYTHON, 'python3', 'python']
     : ['python3', 'python'];
   for (const cmd of candidates) {
-    const r = spawnSync(cmd, ['-I', '--version'], { encoding: 'utf8' });
+    const r = spawnPython(cmd, ['-I', '--version'], { encoding: 'utf8' });
     const out = ((r.stdout || '') + (r.stderr || '')).trim();
     if (r.status === 0 && /Python\s3\.\d+/.test(out)) return { cmd, version: out };
   }
@@ -146,10 +147,10 @@ function importsOf(code) {
 let stdlib = new Set();
 let pandasOk = false;
 if (py) {
-  const r = spawnSync(py.cmd, ['-I', '-c',
+  const r = spawnPython(py.cmd, ['-I', '-c',
     'import sys; print(chr(10).join(sys.stdlib_module_names))'], { encoding: 'utf8' });
   stdlib = new Set((r.stdout || '').trim().split(/\r?\n/));
-  pandasOk = spawnSync(py.cmd, ['-I', '-c', 'import pandas'], { encoding: 'utf8' }).status === 0;
+  pandasOk = spawnPython(py.cmd, ['-I', '-c', 'import pandas'], { encoding: 'utf8' }).status === 0;
 }
 
 // 逐块 import 扫描（覆盖 SKILL.md 全部 python 块，不只是本次运行的块）
@@ -209,7 +210,7 @@ if (py && helperBlocks.length === 1) {
     'CSV_PATH = ' + JSON.stringify(csvPath.replaceAll('\\', '/')));
   const scriptPath = path.join(tmp, 'skill-blocks.py');
   fs.writeFileSync(scriptPath, script, 'utf8');
-  const run = spawnSync(py.cmd, ['-I', scriptPath], {
+  const run = spawnPython(py.cmd, ['-I', scriptPath], {
     cwd: tmp, encoding: 'utf8', timeout: 120000,
     env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' },
   });
@@ -254,7 +255,7 @@ print("PIE_PCT", "%" in pie)
 `;
   const verifyPath = path.join(tmp, 'verify.py');
   fs.writeFileSync(verifyPath, verifier, 'utf8');
-  const vr = spawnSync(py.cmd, ['-I', verifyPath, outDir], {
+  const vr = spawnPython(py.cmd, ['-I', verifyPath, outDir], {
     cwd: tmp, encoding: 'utf8', timeout: 60000,
     env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' },
   });
@@ -304,7 +305,7 @@ if (py && helperBlocks.length === 1) {
     OUT_DIR_LINE, 'OUT_DIR = ' + JSON.stringify(helperOutDir.replaceAll('\\', '/')));
   const helperScriptPath = path.join(tmpHelper, 'helper-block.py');
   fs.writeFileSync(helperScriptPath, helperScript, 'utf8');
-  const runHelper = spawnSync(py.cmd, ['-I', helperScriptPath], {
+  const runHelper = spawnPython(py.cmd, ['-I', helperScriptPath], {
     cwd: tmpHelper, encoding: 'utf8', timeout: 120000,
     env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' },
   });

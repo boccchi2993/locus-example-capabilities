@@ -4,8 +4,9 @@ Use this skill when the user asks for a new capability ("make me a capability
 that …", "做一个……的能力"). You design the capability, write the project, test
 it, and package it into a deterministic `.locus` file the user imports with
 one click. The judgment and the rules live here; the machinery lives in this
-capability's plugin — `import locus_capability_sdk as sdk` works in any Python
-block, and so does the command line `python -m locus_capability_sdk`.
+capability's plugin. In a Python block, import it with
+`import locus_capability_sdk as sdk` and call the SDK functions directly, as
+shown in §5.
 
 ## 1. Judge what to build
 
