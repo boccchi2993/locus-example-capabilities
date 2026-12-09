@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "capability": {
+    "id": "pdf-tools",
+    "version": "1.0.0",
+    "displayName": "PDF Text Extraction",
+    "description": "Extract text from uploaded PDFs into a UTF-8 file with page markers.",
+    "plugins": [
+      "py-pypdf"
+    ],
+    "skills": [
+      "pdf-tools"
+    ],
+    "mcps": []
+  }
+}

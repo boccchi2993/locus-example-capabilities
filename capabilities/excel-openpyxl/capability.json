@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "capability": {
+    "id": "excel-openpyxl",
+    "version": "1.0.0",
+    "displayName": "Excel Workbooks",
+    "description": "Create filterable .xlsx workbooks with typed cells, totals and a frozen header.",
+    "plugins": [
+      "py-et-xmlfile",
+      "py-openpyxl"
+    ],
+    "skills": [
+      "excel-openpyxl"
+    ],
+    "mcps": []
+  }
+}

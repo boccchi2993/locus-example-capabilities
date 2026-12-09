@@ -1,0 +1,41 @@
+[
+  {
+    "id": "capability-authoring",
+    "version": "1.0.0",
+    "name": "Capability Authoring",
+    "summary": "Design, test and package new Locus capabilities (.locus) from a plain-language request.",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/capability-authoring%401.0.0/capability-authoring-1.0.0.locus",
+    "sha256": "9eb14481a285456915f99da81f9cffed026beaaccbb1639126ce2862bbb6f08d",
+    "tags": [
+      "authoring",
+      "sdk",
+      "python"
+    ]
+  },
+  {
+    "id": "charts",
+    "version": "1.0.0",
+    "name": "Charts",
+    "summary": "Turn tables and numbers into clean SVG charts (line, bar, pie, scatter) with Python's standard library.",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/charts%401.0.0/charts-1.0.0.locus",
+    "sha256": "8a09dd3a924d3ffd14ca3ec937fdca55a0a6e1d88a2a140358c69c049b348905",
+    "tags": [
+      "charts",
+      "svg",
+      "python"
+    ]
+  },
+  {
+    "id": "deepseek-web",
+    "version": "1.0.0",
+    "name": "DeepSeek Web Search",
+    "summary": "Search the web and fetch pages through the DeepSeek Search / Fetch API. Requires a DeepSeek API key.",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/deepseek-web%401.0.0/deepseek-web-1.0.0.locus",
+    "sha256": "c5e5ebbfa9b6ec29456a29fe02f7a3a01de12b83315be8e3ca0cfcd3c7652447",
+    "tags": [
+      "search",
+      "web",
+      "deepseek"
+    ]
+  }
+]

@@ -33,3 +33,14 @@ jobs:
           name: charts-samples
           path: artifacts/charts
           if-no-files-found: ignore
+      - name: Upload built document capabilities and smoke evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: locus-document-capabilities
+          path: |
+            dist/word-docx-*.locus
+            dist/excel-openpyxl-*.locus
+            dist/pdf-tools-*.locus
+            dist/capability-authoring-*.locus
+            artifacts/documents/
+          if-no-files-found: error
