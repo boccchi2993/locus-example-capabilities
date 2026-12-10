@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "capability": {
+    "id": "word-docx",
+    "version": "1.0.0",
+    "displayName": "Word Documents",
+    "description": "Create formatted .docx reports with headings, paragraphs, bullet lists and tables.",
+    "plugins": [
+      "py-lxml",
+      "py-typing-extensions",
+      "py-python-docx"
+    ],
+    "skills": [
+      "word-docx"
+    ],
+    "mcps": []
+  }
+}

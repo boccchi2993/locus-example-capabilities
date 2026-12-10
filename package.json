@@ -15,5 +15,8 @@
   },
   "dependencies": {
     "locus-browser-agent-runtime": "github:boccchi2993/locus-product#c20279b46443edfc5e26b119df33207e4093694e"
+  },
+  "devDependencies": {
+    "pyodide": "0.26.4"
   }
 }

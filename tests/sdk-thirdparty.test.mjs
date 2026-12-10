@@ -26,7 +26,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawnPython } from './python-spawn.mjs';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,7 +70,7 @@ const sha256Of = (file) => crypto.createHash('sha256').update(fs.readFileSync(fi
 
 // SDK 调用器（CLI，JSON 输出）——与 sdk-crosscheck.test.mjs 相同的约定。
 function sdk(args) {
-  const r = spawnSync(pythonBin, ['-m', 'locus_capability_sdk', ...args], {
+  const r = spawnPython(pythonBin, ['-m', 'locus_capability_sdk', ...args], {
     encoding: 'utf8',
     cwd: repoRoot,
     env: { ...process.env, PYTHONPATH: packagesDir },
@@ -244,7 +244,7 @@ function sdk(args) {
 {
   // 挂载点拒绝（词法检查，Windows 上同样成立）。
   for (const site of ['/tmp/x', '/home/locus/x', '/mnt/download/x']) {
-    const r = spawnSync(pythonBin, ['-c', `
+    const r = spawnPython(pythonBin, ['-c', `
 import sys
 from locus_capability_sdk import SdkError, test_site
 try:
@@ -279,7 +279,7 @@ print(json.dumps({
     "site_at_front": sys.path[0] == r1["site"],
 }))
 `;
-  const r = spawnSync(pythonBin, ['-c', py, WHEELS.typing, WHEELS.etXmlfile, site], {
+  const r = spawnPython(pythonBin, ['-c', py, WHEELS.typing, WHEELS.etXmlfile, site], {
     encoding: 'utf8',
     env: { ...process.env, PYTHONPATH: packagesDir },
   });
@@ -301,7 +301,7 @@ print(json.dumps({
 
   // ---------- SW7 挂载点检查先规范化，绕过写法无效 ----------
   for (const site of ['/opt/../tmp/x', '/opt/./../home/locus/x', '//tmp/x']) {
-    const r = spawnSync(pythonBin, ['-c', `
+    const r = spawnPython(pythonBin, ['-c', `
 import sys
 from locus_capability_sdk import SdkError, test_site
 try:
@@ -333,7 +333,7 @@ print(json.dumps({
     "path_hits": sum(1 for p in sys.path if p == r1["site"]),
 }))
 `;
-    const r = spawnSync(pythonBin, ['-c', py, siteBase, WHEELS.typing, WHEELS.etXmlfile], {
+    const r = spawnPython(pythonBin, ['-c', py, siteBase, WHEELS.typing, WHEELS.etXmlfile], {
       encoding: 'utf8',
       env: { ...process.env, PYTHONPATH: packagesDir },
     });
@@ -381,7 +381,7 @@ assert os.path.getsize(out) == target, os.path.getsize(out)
 print("ok")
 `;
 function buildSizedWheel(targetBytes, outPath) {
-  const r = spawnSync(pythonBin, ['-c', SIZED_WHEEL_PY, String(targetBytes), outPath], {
+  const r = spawnPython(pythonBin, ['-c', SIZED_WHEEL_PY, String(targetBytes), outPath], {
     encoding: 'utf8',
   });
   if (r.status !== 0) throw new Error('合成 wheel 构建失败: ' + (r.stderr || r.stdout));

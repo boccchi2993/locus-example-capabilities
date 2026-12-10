@@ -1,0 +1,80 @@
+[
+  {
+    "id": "capability-authoring",
+    "version": "1.1.2",
+    "name": "Capability Authoring",
+    "summary": "Design, test and package new Locus capabilities (.locus) from a plain-language request.",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/capability-authoring%401.1.2/capability-authoring-1.1.2.locus",
+    "sha256": "bf85a5ca9cdba50ef71f4b70e59ddac6f7f2049aaf92e742ecbc105a21777abb",
+    "tags": [
+      "authoring",
+      "sdk",
+      "python"
+    ]
+  },
+  {
+    "id": "charts",
+    "version": "1.0.0",
+    "name": "Charts",
+    "summary": "Turn tables and numbers into clean SVG charts (line, bar, pie, scatter) with Python's standard library.",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/charts%401.0.0/charts-1.0.0.locus",
+    "sha256": "8a09dd3a924d3ffd14ca3ec937fdca55a0a6e1d88a2a140358c69c049b348905",
+    "tags": [
+      "charts",
+      "svg",
+      "python"
+    ]
+  },
+  {
+    "id": "deepseek-web",
+    "version": "1.0.0",
+    "name": "DeepSeek Web Search",
+    "summary": "Search the web and fetch pages through the DeepSeek Search / Fetch API. Requires a DeepSeek API key.",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/deepseek-web%401.0.0/deepseek-web-1.0.0.locus",
+    "sha256": "c5e5ebbfa9b6ec29456a29fe02f7a3a01de12b83315be8e3ca0cfcd3c7652447",
+    "tags": [
+      "search",
+      "web",
+      "deepseek"
+    ]
+  },
+  {
+    "id": "excel-openpyxl",
+    "version": "1.0.0",
+    "name": "Excel Workbooks",
+    "summary": "Create filterable .xlsx workbooks with typed cells, totals and a frozen header.",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/excel-openpyxl%401.0.0/excel-openpyxl-1.0.0.locus",
+    "sha256": "0573c38282fe9bb25948e188b4d47b032f58e94442c39de6292fb9ec5704bd52",
+    "tags": [
+      "excel",
+      "spreadsheet",
+      "python"
+    ]
+  },
+  {
+    "id": "pdf-tools",
+    "version": "1.0.0",
+    "name": "PDF Text Extraction",
+    "summary": "Extract text from uploaded PDFs into a UTF-8 file with page markers.",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/pdf-tools%401.0.0/pdf-tools-1.0.0.locus",
+    "sha256": "4dd5d8907e3fa0a9cc7c1c641d3d49bb32d0d7d4fd30711674e6d28c6f01f60a",
+    "tags": [
+      "pdf",
+      "text-extraction",
+      "python"
+    ]
+  },
+  {
+    "id": "word-docx",
+    "version": "1.0.0",
+    "name": "Word Documents",
+    "summary": "Create formatted .docx reports with headings, paragraphs, bullet lists and tables.",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/word-docx%401.0.0/word-docx-1.0.0.locus",
+    "sha256": "e596e92555b1fbf9f578c21b40e00282102b29719face7cbaa080c0e68b952cd",
+    "tags": [
+      "word",
+      "document",
+      "python"
+    ]
+  }
+]

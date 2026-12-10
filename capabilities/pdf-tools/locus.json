@@ -1,0 +1,8 @@
+{
+  "title": "PDF Text Extraction",
+  "author": "boccchi2993",
+  "purpose": "Extract text from uploaded PDFs into a UTF-8 file with page markers.",
+  "changelog": [
+    "1.0.0（2026-12-09）：首个版本"
+  ]
+}

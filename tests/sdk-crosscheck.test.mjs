@@ -28,7 +28,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawnPython } from './python-spawn.mjs';
 import { fileURLToPath } from 'node:url';
 
 import { buildCapability, capabilitiesDir, listCapabilityIds } from '../scripts/build.mjs';
@@ -50,7 +50,7 @@ function check(name, cond, detail) {
 
 // ---------- CPython 前置检查 ----------
 {
-  const probe = spawnSync(pythonBin, ['-c', 'import sys; print("%d.%d.%d" % sys.version_info[:3])'], {
+  const probe = spawnPython(pythonBin, ['-c', 'import sys; print("%d.%d.%d" % sys.version_info[:3])'], {
     encoding: 'utf8',
   });
   const version = probe.status === 0 ? probe.stdout.trim() : null;
@@ -69,7 +69,7 @@ function check(name, cond, detail) {
 
 // ---------- SDK 调用器（CLI，JSON 输出） ----------
 function sdk(args) {
-  const r = spawnSync(pythonBin, ['-m', 'locus_capability_sdk', ...args], {
+  const r = spawnPython(pythonBin, ['-m', 'locus_capability_sdk', ...args], {
     encoding: 'utf8',
     cwd: repoRoot,
     env: { ...process.env, PYTHONPATH: packagesDir },
@@ -306,17 +306,17 @@ const canonical = (value) => {
     check('XC4 两次构建字节相同', Buffer.compare(w1, w2) === 0,
       sha256Of(r1.doc.path) + ' vs ' + sha256Of(r2.doc.path));
 
-    const pip = spawnSync(pythonBin, ['-m', 'pip', 'install', '--quiet', '--no-deps',
+    const pip = spawnPython(pythonBin, ['-m', 'pip', 'install', '--quiet', '--no-deps',
       '--target', target, r1.doc.path], { encoding: 'utf8' });
     check('XC4 pip install 成功', pip.status === 0,
       (pip.stderr || '').slice(0, 300));
-    const callout = spawnSync(pythonBin, ['-c',
+    const callout = spawnPython(pythonBin, ['-c',
       'import sdkdemo; assert sdkdemo.greeting("locus") == "HELLO, LOCUS!"; print("ok")'],
       { encoding: 'utf8', env: { ...process.env, PYTHONPATH: target } });
     check('XC4 安装后可 import 并调用', callout.status === 0 && callout.stdout.trim() === 'ok',
       (callout.stderr || '').slice(0, 300));
 
-    const record = spawnSync(pythonBin, ['-c', `
+    const record = spawnPython(pythonBin, ['-c', `
 import base64, hashlib, json, sys, zipfile
 wheel = sys.argv[1]
 with zipfile.ZipFile(wheel) as z:
@@ -344,7 +344,7 @@ with zipfile.ZipFile(wheel) as z:
 
 // ---------- XC5：只导入标准库 ----------
 {
-  const r = spawnSync(pythonBin, ['-c', `
+  const r = spawnPython(pythonBin, ['-c', `
 import ast, json, sys
 from pathlib import Path
 roots = set()
@@ -460,7 +460,7 @@ assert os.path.getsize(out) == target, os.path.getsize(out)
 print("ok")
 `;
   const buildSizedWheel = (targetBytes, outPath) => {
-    const r = spawnSync(pythonBin, ['-c', SIZED_WHEEL_PY, String(targetBytes), outPath], {
+    const r = spawnPython(pythonBin, ['-c', SIZED_WHEEL_PY, String(targetBytes), outPath], {
       encoding: 'utf8',
     });
     if (r.status !== 0) throw new Error('合成 wheel 构建失败: ' + (r.stderr || r.stdout));

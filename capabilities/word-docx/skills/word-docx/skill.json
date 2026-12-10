@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "skill": {
+    "id": "word-docx",
+    "version": "1",
+    "displayName": "Word Documents",
+    "description": "Create formatted .docx reports with headings, paragraphs, bullet lists and tables."
+  },
+  "source": "SKILL.md"
+}
