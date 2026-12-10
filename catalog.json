@@ -1,11 +1,11 @@
 [
   {
     "id": "capability-authoring",
-    "version": "1.0.0",
+    "version": "1.1.2",
     "name": "Capability Authoring",
     "summary": "Design, test and package new Locus capabilities (.locus) from a plain-language request.",
-    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/capability-authoring%401.0.0/capability-authoring-1.0.0.locus",
-    "sha256": "9eb14481a285456915f99da81f9cffed026beaaccbb1639126ce2862bbb6f08d",
+    "downloadUrl": "https://github.com/boccchi2993/locus-example-capabilities/releases/download/capability-authoring%401.1.2/capability-authoring-1.1.2.locus",
+    "sha256": "bf85a5ca9cdba50ef71f4b70e59ddac6f7f2049aaf92e742ecbc105a21777abb",
     "tags": [
       "authoring",
       "sdk",
